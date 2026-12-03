@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ad Swap for Twitch
 // @namespace    local
-// @version      0.45
+// @version      0.46
 // @description  During a Twitch picture-by-picture ad break, swap the two players: live stream in the main spot with sound, ad in the mini spot, then put everything back when the break ends.
 // @match        https://www.twitch.tv/*
 // @grant        none
@@ -25,7 +25,7 @@
   S.err = null;
   S.note = null;
 
-  var VERSION = '0.45';
+  var VERSION = '0.46';
   var STORE = 'adswap.log';
   // The history survives a page refresh, so a break can be reported after the fact.
   if (!S.log.length) {
@@ -1579,6 +1579,41 @@
       secondsAfterReload: Math.round((Date.now() - r.t) / 1000) });
   }
 
+  function chanOf(path) { return (String(path || '').split('/')[1] || '').toLowerCase(); }
+  function channelChanged() {
+    navPath = pathNow(); navAt = Date.now(); streamSeen = false; quietTicks = 0;
+    if (active) leave('channel changed');
+    if (cov && !cov.manual) endCover('channel changed');     // a cover the viewer put on stays
+    restoreChat('channel changed');
+    cand = null; miniStuckAt = 0; holdOff = false; adSeenAt = 0; missNoted = false; chatTried = false;
+    adLeft = ''; adLeftChanges = 0; nudges = 0; S.note = null;
+    paint();
+  }
+
+  /* Twitch's own "Skip Ad" button, if it ever offers one: pressed for the viewer. Only on a
+     player, only while the ad countdown shows, only once it can be pressed ("Skip Ad in 5" is
+     not), and at most once every 2 seconds. */
+  var SKIP_WORDS = /^skip(\s+(this\s+)?ads?)?(\s*[›>»→])?$/i;
+  var skipAt = 0;
+  function pressSkip() {
+    if (Date.now() - skipAt < 2000 || !(active || idleText)) return;
+    var list;
+    try { list = document.querySelectorAll('.video-player button, .video-player [role="button"]'); } catch (e) { return; }
+    for (var i = 0; i < (list ? list.length : 0); i++) {
+      var b = list[i];
+      if (!b || b.disabled) continue;
+      var words = String((b.getAttribute && b.getAttribute('aria-label')) || b.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!SKIP_WORDS.test(words)) continue;
+      var r = b.getBoundingClientRect ? b.getBoundingClientRect() : null;
+      if (!r || r.width < 1 || r.height < 1) continue;
+      skipAt = Date.now();
+      try { b.click(); } catch (e2) { continue; }
+      record({ t: new Date().toISOString(), type: 'skipped', button: words, during: active ? 'swap' : cov ? 'cover' : 'ad' });
+      log('pressed Twitch’s Skip button');
+      return;
+    }
+  }
+
   function channelName() { return (pathNow().split('/')[1] || '').slice(0, 40); }
 
   // An ad break has ended. The helper script turns this into a notification, if the viewer
@@ -1669,6 +1704,12 @@
   function tick() {
     if (!enabled || S.reloading) return;      // reloading: the page is about to start afresh
     if (reloadCheck && Date.now() - reloadCheck.t > RELOAD_CHECK_MS) reloadResult('no ad came after the reload');
+
+    // Another channel: Twitch changes channel without reloading the page, so let go of this
+    // channel's ad break at once, swap or cover, or the old stream stays in the main player.
+    var pathNew = pathNow();
+    if (navPath && pathNew !== navPath && chanOf(pathNew) !== chanOf(navPath)) channelChanged();
+    pressSkip();
 
     if (!active) {
       idleTicks++;

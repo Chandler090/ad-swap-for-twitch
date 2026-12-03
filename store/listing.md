@@ -1,7 +1,7 @@
 # Ad Swap for Twitch: Chrome Web Store listing
 
 Everything below is ready to paste into the Chrome Web Store Developer Dashboard.
-Upload file: `store/ad-swap-for-twitch-0.45.zip`
+Upload file: `store/ad-swap-for-twitch-0.46.zip`
 
 ---
 
@@ -19,7 +19,7 @@ Upload file: `store/ad-swap-for-twitch-0.45.zip`
 
     Ad Swap for Twitch keeps you watching the stream during ad breaks.
 
-    It does not take ad revenue from the streamer. Ad Swap never blocks or skips an ad: every ad still plays all the way through in Twitch's own player, just as it would without Ad Swap. You simply don't have to watch it. (One optional setting, off unless you turn it on, reloads the page when an ad break comes with no small player. Twitch then plays a new set of ads, this time with the small player, so the ads still play.)
+    It does not take ad revenue from the streamer. Ad Swap never blocks an ad: every ad still plays in Twitch's own player, just as it would without Ad Swap. You simply don't have to watch it. If Twitch itself offers a Skip button on an ad, Ad Swap presses it for you, as you could yourself. (One optional setting, off unless you turn it on, reloads the page when an ad break comes with no small player. Twitch then plays a new set of ads, this time with the small player, so the ads still play.)
 
     When a streamer runs an ad break, Twitch often keeps the live stream playing, muted, in a small player above chat while the ad takes over the main player. Ad Swap switches the two: the live stream goes back in the main player with its sound, and the ad plays silently in the small spot. When the break ends, everything goes back to normal by itself.
 
@@ -35,6 +35,7 @@ Upload file: `store/ad-swap-for-twitch-0.45.zip`
     • Your choice of what the small player shows: the advert, nothing at all (a plain card with the time left), your own videos, or the streamer's own most-watched clips
     • Your choice of sound: the live stream (the default), or the small player instead
     • A keyboard shortcut, the - (minus) key, to cover the player at any moment, for anything you would rather not see, and to uncover it again. It does nothing while you are typing in chat
+    • Presses Twitch's own Skip button for you, if Twitch ever offers one on an ad
     • An optional notification when an ad break ends, if you have gone to another tab
     • Optional, off by default: for a break that comes with no small player, reload the page once. Twitch then plays a new set of ads, this time with the small player, so they can be swapped. At most once every 10 minutes per tab, never for the ad that plays as a channel opens
     • A safety net: if Twitch leaves its ad notice stuck on screen, Ad Swap lets go so you are never left looking at a cover
@@ -64,7 +65,7 @@ Upload file: `store/ad-swap-for-twitch-0.45.zip`
     Tip: if you are testing it, stay on one channel. Every refresh or channel change can bring another opening ad.
 
     WHAT ELSE TO KNOW
-    • It does not block or skip ads. The ad still plays; you just are not forced to watch it. The only exception is the optional reload described above, which you have to turn on yourself.
+    • It does not block ads. The ad still plays; you just are not forced to watch it. It only ends an ad early when Twitch itself offers a Skip button, or with the optional reload described above, which you have to turn on yourself.
     • During a swap the stream is shown at the quality Twitch sends to the small player, which is 640x360p. It returns to full quality when the break ends.
 
     HOW TO USE IT

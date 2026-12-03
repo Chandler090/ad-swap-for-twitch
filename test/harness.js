@@ -1214,6 +1214,59 @@ check('reload: the loop guard cannot be saved -> no reload', reloads52 === 2 && 
 body.textContent = ''; step(8);
 delete global.sessionStorage; delete global.location; delete document.documentElement;
 
+// 53. REPORTED (2026-12-03): "when a ad is rolling and you switch channels it seems to have issues,
+//     the channel doesn't switch but the small player switches to the new channels clips". Twitch
+//     changes channel without reloading the page; the swap (and a cover) must let go at once.
+body.textContent = ''; step(16);
+global.location = { pathname: '/first_channel', origin: 'https://www.twitch.tv' };
+main2.muted = false; chat.collapsed = false; step(8);
+body.textContent = AD;
+const mini53b = realVideo(320, 180, 640, 360, true, 0);
+step(3);
+check('channel change: a swap is on', mirrors().length === 2);
+global.location.pathname = '/second_channel'; step();
+check('channel change mid-swap: the swap lets go straight away', mirrors().length === 0 && last().ended === 'channel changed');
+body.textContent = ''; mini53b.remove(); step(8);
+// a cover over an ad that can't be swapped lets go too
+const attrs53 = { 'data-adswap-full': 'hide' };
+document.documentElement = { getAttribute(k) { return k in attrs53 ? attrs53[k] : null; } };
+step(120);
+body.textContent = AD; step(12);
+check('channel change: a cover is on', !!S.fullCover && !S.fullCover.src);
+global.location.pathname = '/third_channel'; step();
+check('channel change mid-cover: the cover lets go straight away', !S.fullCover && last().ended === 'channel changed' && main2._m === false);
+body.textContent = ''; step(8);
+// moving within the same channel (its videos or schedule page) is not a channel change
+body.textContent = AD;
+const mini53c = realVideo(320, 180, 640, 360, true, 0);
+step(3);
+global.location.pathname = '/third_channel/videos'; step(4);
+check('same channel, another of its pages: the swap stays', mirrors().length === 2);
+body.textContent = ''; mini53c.remove(); step(8);
+delete document.documentElement; delete global.location;
+
+// 54. ASKED (2026-12-03): "Auto click skip ad if it is ever available." Only Twitch's own Skip
+//     button on the player, only while the ad countdown shows, and only once it can be clicked.
+body.textContent = ''; step(16);
+const skip54 = { tagName: 'BUTTON', textContent: 'Skip Ad in 5', disabled: false, clicks: 0,
+  getAttribute(k) { return k === 'aria-label' ? null : null; }, getBoundingClientRect() { return { width: 80, height: 30 }; },
+  click() { this.clicks++; } };
+const other54 = { tagName: 'BUTTON', textContent: 'Skip to chat', disabled: false, clicks: 0,
+  getAttribute() { return null; }, getBoundingClientRect() { return { width: 80, height: 30 }; }, click() { this.clicks++; } };
+const qsa54 = document.querySelectorAll;
+document.querySelectorAll = (sel) => /video-player/.test(sel) && /button/.test(sel) ? [skip54, other54] : qsa54(sel);
+body.textContent = AD; step(8);
+check('skip: "Skip Ad in 5" (not ready yet) is not clicked', skip54.clicks === 0);
+skip54.textContent = 'Skip Ad'; step(2);
+check('skip: "Skip Ad" is clicked, once', skip54.clicks === 1 && other54.clicks === 0);
+step(2);
+check('...and not clicked again straight away', skip54.clicks === 1);
+check('...and the log says so', S.log.some(e => e.type === 'skipped'));
+body.textContent = ''; step(8);
+skip54.clicks = 0; step(8);
+check('skip: no ad countdown -> a Skip button is left alone', skip54.clicks === 0);
+document.querySelectorAll = qsa54;
+
 // 30. Nothing failed silently anywhere above, and the badge names the version.
 check('no error was swallowed during the whole run', S.err === null);
 check('badge reads "AdSwap: ..." with no version; the version is in the hover text',

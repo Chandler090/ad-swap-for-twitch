@@ -14,7 +14,8 @@ break ends.
 Some ads come with no stream to swap in (an ad as a channel opens, or a break with no small player). AdSwap
 covers and mutes those instead, with your own videos, the streamer's own clips, or a countdown card.
 
-It does not block or skip ads. The ad still plays, so the streamer still gets paid for it. One optional
+It does not block ads. The ad still plays, so the streamer still gets paid for it. If Twitch offers a Skip
+button on an ad, AdSwap presses it for you. One optional
 setting, off by default, reloads the page when a break comes with no small player; Twitch then plays a new
 set of ads, this time with the small player, so they can be swapped.
 
