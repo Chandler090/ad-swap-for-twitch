@@ -1,7 +1,7 @@
 # Ad Swap for Twitch: Chrome Web Store listing
 
 Everything below is ready to paste into the Chrome Web Store Developer Dashboard.
-Upload file: `store/ad-swap-for-twitch-0.46.zip`
+Upload file: `store/ad-swap-for-twitch-0.47.zip`
 
 ---
 
@@ -66,6 +66,7 @@ Upload file: `store/ad-swap-for-twitch-0.46.zip`
 
     WHAT ELSE TO KNOW
     • It does not block ads. The ad still plays; you just are not forced to watch it. It only ends an ad early when Twitch itself offers a Skip button, or with the optional reload described above, which you have to turn on yourself.
+    • If you are subscribed to the channel (or have Turbo) and get no ads, it leaves the player alone, even though Twitch still shows the small player during the break. This needs Twitch set to English; in other languages Ad Swap cannot read the ad countdown and may still swap.
     • During a swap the stream is shown at the quality Twitch sends to the small player, which is 640x360p. It returns to full quality when the break ends.
 
     HOW TO USE IT

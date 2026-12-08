@@ -1267,6 +1267,35 @@ skip54.clicks = 0; step(8);
 check('skip: no ad countdown -> a Skip button is left alone', skip54.clicks === 0);
 document.querySelectorAll = qsa54;
 
+// 55. REPORTED (2026-12-08, real log, v0.46): on a channel he is subscribed to (no ads), Ad Swap
+//     swapped every break anyway: Twitch still put the small player up for 45 seconds, and with no
+//     ad countdown ever seen on the page, a small player alone was enough. On English Twitch,
+//     where the "Ad (0:45)" countdown can be read, it is now required. Other languages keep the
+//     old behaviour, because the countdown is only recognised in English.
+body.textContent = ''; step(16);
+const attrs55 = {};
+document.documentElement = { lang: 'en-US', getAttribute(k) { return k in attrs55 ? attrs55[k] : null; } };
+S.textWorks = false;                                           // a fresh page: no countdown seen yet
+main2.muted = false; chat.collapsed = false; step(8);
+const mini55 = realVideo(320, 180, 640, 360, true, 0);
+step(12);
+check('subscriber: English Twitch, small player but no ad countdown -> no swap', mirrors().length === 0);
+mini55.remove(); step(8);
+document.documentElement.lang = 'de-DE'; S.textWorks = false;
+const mini56 = realVideo(320, 180, 640, 360, true, 0);
+step(12);
+check('other languages (countdown not readable): a small player alone still swaps, as before', mirrors().length === 2);
+mini56.remove(); step(8);
+check('...and the log says no countdown was seen', last().countdownSeen === false && last().pageLanguage === 'de-DE');
+document.documentElement.lang = 'en-US';
+body.textContent = AD;
+const mini57 = realVideo(320, 180, 640, 360, true, 0);
+step(3);
+check('English Twitch with the countdown: swaps as always', mirrors().length === 2);
+body.textContent = ''; mini57.remove(); step(8);
+check('...and the log records the countdown it saw', last().countdownSeen === true && last().countdownAtStart === '0:30');
+delete document.documentElement;
+
 // 30. Nothing failed silently anywhere above, and the badge names the version.
 check('no error was swallowed during the whole run', S.err === null);
 check('badge reads "AdSwap: ..." with no version; the version is in the hover text',

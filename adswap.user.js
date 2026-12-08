@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ad Swap for Twitch
 // @namespace    local
-// @version      0.46
+// @version      0.47
 // @description  During a Twitch picture-by-picture ad break, swap the two players: live stream in the main spot with sound, ad in the mini spot, then put everything back when the break ends.
 // @match        https://www.twitch.tv/*
 // @grant        none
@@ -25,7 +25,7 @@
   S.err = null;
   S.note = null;
 
-  var VERSION = '0.46';
+  var VERSION = '0.47';
   var STORE = 'adswap.log';
   // The history survives a page refresh, so a break can be reported after the fact.
   if (!S.log.length) {
@@ -291,6 +291,13 @@
     }
     return true;
   }
+
+  // The countdown is only recognised in English. Twitch names the page's language on <html>
+  // ("en-US", "de-DE": measured 2026-12-08); unknown counts as not readable.
+  function pageLanguage() {
+    try { return String(document.documentElement.lang || ''); } catch (e) { return ''; }
+  }
+  function countdownReadable() { return /^en(-|$)/i.test(pageLanguage()); }
 
   // Twitch shows a countdown like "Ad (0:48)" for the whole break.
   function adTextShown() {
@@ -962,7 +969,7 @@
     active = {
       small: small, big: big, mode: 'mirror', where: 'over', t0: Date.now(), checked: false,
       streamMirror: null, adMirror: null, openedChat: chatOpenedAt > 0,
-      sawText: adTextShown(), textGone: 0, lastCT: small.currentTime, lastMove: Date.now(),
+      sawText: adTextShown(), textGone: 0, countdownAtStart: '', lastCT: small.currentTime, lastMove: Date.now(),
       res: small.videoWidth + 'x' + small.videoHeight,
       resLog: [{ s: 0, res: small.videoWidth + 'x' + small.videoHeight }],
       origStyle: small.style.cssText,
@@ -970,6 +977,7 @@
     };
 
     if (active.sawText) S.textWorks = true;
+    active.countdownAtStart = active.sawText ? adLeft : '';
     S.note = null;
     reloadResult('swapped');
     try {
@@ -1031,6 +1039,7 @@
       mode: a.mode, streamPlacement: a.mode === 'mirror' ? a.where : 'inplace',
       adInMini: a.adShown === true, chatOpenedByScript: a.openedChat, ended: reason,
       captionsTurnedOn: a.capsTurnedOn === true,
+      countdownSeen: a.sawText === true, countdownAtStart: a.countdownAtStart || '', pageLanguage: pageLanguage(),
       slider: a.slider ? 'controls the stream' : 'not taken over', sound: a.sound,
       subtitles: [a.cap1, a.cap2].filter(Boolean), adSubtitles: a.capLog,
       tabAtStart: a.tabAtStart, hadToStartSmallPlayer: a.nudged, streamSize: fitMode(), copyRes: a.copyRes, smallPlayerShowed: a.miniWas, heard: a.heardNow || 'stream',
@@ -1752,8 +1761,10 @@
             'only one player on the page (no mini stream exists)'
           : undrawn ? 'mini stream is on the page but not drawn (chat closed?)'
           : 'second player does not look like a mini stream';
-      } else if (S.textWorks && !text) {
+      } else if ((S.textWorks || countdownReadable()) && !text) {
         // Once the countdown has been seen working, insist on it: a leftover mini player is not an ad.
+        // On English Twitch it can always be read, so insist from the start: Twitch also shows the
+        // small player to subscribers (and Turbo), who get no ad and so no countdown (2026-12-08).
         cand = null;
       } else if (!mayAct) {
         cand = null;
