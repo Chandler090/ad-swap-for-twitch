@@ -15,9 +15,9 @@ Some ads come with no stream to swap in (an ad as a channel opens, or a break wi
 covers and mutes those instead, with your own videos, the streamer's own clips, or a countdown card.
 
 It does not block ads. The ad still plays, so the streamer still gets paid for it. If Twitch offers a Skip
-button on an ad, AdSwap presses it for you. One optional
-setting, off by default, reloads the page when a break comes with no small player; Twitch then plays a new
-set of ads, this time with the small player, so they can be swapped.
+button on an ad, AdSwap presses it for you. When a break comes with no small player, AdSwap reloads the page
+once (this can be switched off); Twitch then plays a new set of ads, this time with the small player, so
+they can be swapped.
 
 Everything else (stream size, what the small player shows, sound, your own videos, a notification when a
 break ends) is set from the extension's toolbar popup. Press `-` on Twitch to cover or uncover the player at
@@ -48,6 +48,7 @@ Run the tests (Node.js):
 ```bash
 node test/harness.js adswap.user.js
 node test/schedule.test.js
+node test/install.test.js
 ```
 
 Build the file to upload to the store (Python; bump the version in `manifest.json` and in `adswap.user.js`

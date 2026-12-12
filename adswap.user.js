@@ -1540,10 +1540,10 @@
     return still > STUCK_MS || (adLeft === '0:00' && still > 4000);
   }
 
-  /* ---------------- reload for the small player (optional, off unless the viewer turns it on) ----------------
+  /* ---------------- reload for the small player (on for new installs; the popup switches it off) ----------------
      Chief noticed (2026-11-23) that a break with no small player can sometimes be swapped after
      all by reloading the page: Twitch then plays a new set of ads, this time with the small player
-     (Chief's observation). The ad that was playing stops at the reload, so it is off by default.
+     (Chief's observation). The ad that was playing stops at the reload.
      Never for an ad that came as the page opened (a reload would only bring another one), only in
      the tab the viewer is looking at, and at most once per tab every RELOAD_GAP_MS. The note kept
      in sessionStorage (per tab, survives the reload) is the guard against a reload loop: if it

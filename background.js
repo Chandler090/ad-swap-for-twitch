@@ -52,8 +52,18 @@ chrome.permissions.onAdded.addListener(listenForClicks);
 // 3. When AdSwap is installed or updated (including an automatic update from the Chrome Web
 //    Store, or a reload in chrome://extensions), Twitch tabs that are already open would keep
 //    the old copy, or have none, until refreshed. Put the current copy into them straight away.
+//
+//    A new install also starts with the settings below, saved before any tab gets its copy. An
+//    update never touches settings: someone who never opened the popup keeps what they had (the
+//    fallbacks in bridge.js and popup.js), so their page does not start reloading by itself.
+var NEW_INSTALL = { fit: 'fill', mini: 'clips', full: 'clips', reload: 'on', sound: 'stream', notify: 'off' };
+
 chrome.runtime.onInstalled.addListener(function (details) {
-  if (details.reason !== 'install' && details.reason !== 'update') return;
+  if (details.reason === 'install') chrome.storage.local.set(NEW_INSTALL, fillOpenTabs);
+  else if (details.reason === 'update') fillOpenTabs();
+});
+
+function fillOpenTabs() {
   chrome.tabs.query({ url: 'https://www.twitch.tv/*' }, function (tabs) {
     (tabs || []).forEach(function (t) {
       if (t.id === undefined || t.discarded) return;      // a discarded tab reloads, and gets it then
@@ -64,4 +74,4 @@ chrome.runtime.onInstalled.addListener(function (details) {
         .catch(function () {});                           // a tab still loading gets it the normal way
     });
   });
-});
+}

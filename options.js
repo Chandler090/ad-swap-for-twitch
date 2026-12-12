@@ -107,19 +107,24 @@
 
   /* ---------------- the switch: the same setting as "Small player" in the popup ---------------- */
 
-  function showUse(on) {
+  var other = 'ad';         // what the small player showed before, to go back to when switched off
+  function showUse(mini) {
+    var on = mini === 'video';
+    if (!on) other = mini;
     use.setAttribute('aria-checked', String(on));
-    useNote.textContent = on ? 'On: the small player shows your videos.' : 'Off: the small player shows the advert, or a plain card if you chose Hidden.';
+    useNote.textContent = on ? 'On: the small player shows your videos.'
+      : 'Off: the small player shows ' + (mini === 'clips' ? 'the streamer\u2019s clips.' : mini === 'hide' ? 'a plain card.' : 'the advert.');
   }
   function setUse(on) {
-    showUse(on);
-    if (store) store.set({ mini: on ? 'video' : 'ad' });
+    var mini = on ? 'video' : other;
+    showUse(mini);
+    if (store) store.set({ mini: mini });
   }
   use.addEventListener('click', function () { setUse(use.getAttribute('aria-checked') !== 'true'); });
   if (store) {
-    store.get({ mini: 'ad' }, function (saved) { showUse(saved.mini === 'video'); });
+    store.get({ mini: 'ad' }, function (saved) { showUse(saved.mini); });
     chrome.storage.onChanged.addListener(function (changes, area) {
-      if (area === 'local' && changes.mini) showUse(changes.mini.newValue === 'video');
+      if (area === 'local' && changes.mini) showUse(changes.mini.newValue || 'ad');
     });
   }
 
