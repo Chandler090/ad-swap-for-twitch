@@ -1349,7 +1349,7 @@ check('ad message: Twitch\'s own is back after the break', mirrors().length === 
 const attrs56 = { 'data-adswap-full': 'hide' };
 document.documentElement = { getAttribute(k) { return k in attrs56 ? attrs56[k] : null; } };
 step(120); body.textContent = AD; step(12);
-check('ad message: over an ad that is covered it says so', !!S.fullCover && say56() === '"Ad Swap is covering this ad"');
+check('ad message: over an ad that is covered it says so', !!S.fullCover && say56() === '"Ad Swap is covering this ad. Ad break ends in 0:30"');
 body.textContent = ''; step(8);
 check('...and it is put back when the cover comes off', !S.fullCover && say56() === null);
 attrs56['data-adswap-full'] = 'ad';

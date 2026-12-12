@@ -673,8 +673,9 @@
   var saysRoot = null, saysWords = '';
   function syncSays() {
     var big = active ? active.big : cov ? cov.big : null, words = '';
-    if (active) words = 'Ad Swap: you\u2019re watching the live stream.' + (adLeft ? ' Ad break ends in ' + adLeft : '');
-    else if (cov) words = 'Ad Swap is covering this ad';
+    if (active) words = 'Ad Swap: you\u2019re watching the live stream.';
+    else if (cov) words = 'Ad Swap is covering this ad.';
+    if (words && adLeft) words += ' Ad break ends in ' + adLeft;
     var root = (big && big.closest && big.closest('.video-player')) || null;
     if (root && !(root.style && root.style.setProperty && root.setAttribute)) root = null;
     if (saysRoot && saysRoot !== root) {

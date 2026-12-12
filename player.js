@@ -52,7 +52,7 @@
     if (s === null || !started) { back.hidden = true; return; }
     // The small player is told the moment the swap ends, 1.5s after Twitch's countdown does (so
     // videos can finish on it); the words follow the countdown.
-    s = Math.max(0, Math.ceil(s - (SMALL ? 1.4 : 0.3)));
+    s = Math.max(0, Math.ceil(s - (SMALL ? 1.5 : 0.3)));
     var words = s < 1 ? (SMALL ? 'a moment' : 'any moment') : Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
     if (backTime.textContent !== words) backTime.textContent = words;
     back.hidden = false;
