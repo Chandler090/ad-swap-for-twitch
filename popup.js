@@ -70,7 +70,7 @@ var TIPS = {
 
   // Once Ad Swap has spared the viewer this much advertising, ask for a review. Opening the
   // review page is enough: the button does not come back after that.
-  var REVIEW_AFTER = 10 * 60 * 60;      // seconds
+  var REVIEW_AFTER = 60 * 60;      // seconds: one hour, about 32 ad breaks
   var review = document.getElementById('review');
   function showReview(seconds, opened) { review.hidden = !(seconds >= REVIEW_AFTER) || opened === true; }
   review.addEventListener('click', function () { if (store) store.set({ reviewOpened: true }); });
