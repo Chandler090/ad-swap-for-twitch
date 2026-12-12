@@ -68,6 +68,13 @@ var TIPS = {
   }
   showTally(0, 0);
 
+  // Once Ad Swap has spared the viewer this much advertising, ask for a review. Opening the
+  // review page is enough: the button does not come back after that.
+  var REVIEW_AFTER = 10 * 60 * 60;      // seconds
+  var review = document.getElementById('review');
+  function showReview(seconds, opened) { review.hidden = !(seconds >= REVIEW_AFTER) || opened === true; }
+  review.addEventListener('click', function () { if (store) store.set({ reviewOpened: true }); });
+
   /* ---------------- the settings ---------------- */
 
   // Each group of buttons is one setting: data-key on the group, data-value on each button.
@@ -108,10 +115,11 @@ var TIPS = {
     var note = document.getElementById('reload-note');
     if (note) note.hidden = saved.reload !== 'on';      // say plainly what turning it on costs the streamer
     showTally(saved.swaps, saved.seconds);
+    showReview(saved.seconds, saved.reviewOpened);
   }
   if (store) {
     var wanted = { fit: DEFAULTS.fit, mini: DEFAULTS.mini, sound: DEFAULTS.sound, full: DEFAULTS.full,
-      notify: DEFAULTS.notify, reload: DEFAULTS.reload, swaps: 0, seconds: 0 };
+      notify: DEFAULTS.notify, reload: DEFAULTS.reload, swaps: 0, seconds: 0, reviewOpened: false };
     store.get(wanted, showAll);
     chrome.storage.onChanged.addListener(function (changes, area) {
       if (area === 'local') store.get(wanted, showAll);       // e.g. a swap finishing while the popup is open

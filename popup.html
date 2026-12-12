@@ -129,6 +129,14 @@
   .tally .sub { margin-top: 3px; color: var(--live); font-size: 12.5px; line-height: 1.35; font-variant-numeric: tabular-nums; }
   .tally.none .sub { color: var(--soft); }
 
+  .review { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 11px; padding: 9px 12px;
+    border-radius: 9px; background: var(--live); color: var(--live-ink); font: 600 13px/1.2 var(--display); text-decoration: none;
+    transition: transform 160ms var(--ease), filter 160ms var(--ease); }
+  .review:hover { filter: brightness(1.08); }
+  .review:active { transform: scale(0.98); }
+  .review:focus-visible { outline: 2px solid var(--live); outline-offset: 2px; }
+  .review svg { width: 14px; height: 14px; fill: currentColor; }
+
   /* ---------- words ---------- */
   p { margin: 6px 0 0; color: var(--soft); text-wrap: pretty; }
   .cant { margin-top: 10px; padding-left: 10px; border-left: 2px solid var(--live-deep); font-size: 12.5px; line-height: 1.45; }
@@ -212,7 +220,7 @@
   [hidden] { display: none !important; }
   @media (prefers-reduced-motion: reduce) {
     .rise, .live, .ad, .live .tag i { animation: none; }
-    .tips a, .tips a svg, .tips a small, .seg button { transition: none; }
+    .tips a, .tips a svg, .tips a small, .seg button, .review { transition: none; }
   }
   .note { margin: 6px 2px 0; color: #9aa3a8; font-size: 11.5px; line-height: 1.35; }
 </style>
@@ -238,6 +246,11 @@
   <div class="tally rise" aria-live="polite">
     <div class="big" id="tally-n">No ad breaks swapped yet</div>
     <div class="sub" id="tally-t">The count starts with your first one.</div>
+    <a class="review" id="review" target="_blank" rel="noopener noreferrer" hidden
+      href="https://chromewebstore.google.com/detail/ad-swap-for-twitch/njppnbahckpbmipbfajnfmcjhfdpbpmn/reviews"
+      title="Opens Ad Swap's review page in the Chrome Web Store.">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/></svg>
+      Review Ad Swap</a>
   </div>
 
   <p class="cant rise"><strong>Some ads can't be swapped:</strong> one that plays as a channel opens, or a break with no small player. They can be covered instead, and the status banner in Twitch's top bar will tell you when.</p>

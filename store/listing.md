@@ -129,7 +129,7 @@ new pictures: `python store/make_screenshots.py <first> <second>`. The old v0.22
 
     Host access to https://www.twitch.tv/* : the extension is a single content script that runs only on Twitch pages. It needs to run there to detect an ad break (it looks for Twitch's ad countdown and a second video player on the page), display the live stream over the main player, and restore the page when the break ends.
 
-    storage: saves the viewer's settings (stream size, what the small player shows, what covers ads that cannot be swapped, which sound is heard, shuffle, and whether their videos are timed to the ad break), how many videos they have added, and a running count of swapped or covered ad breaks. Nothing is sent to the developer or anyone else.
+    storage: saves the viewer's settings (stream size, what the small player shows, what covers ads that cannot be swapped, which sound is heard, shuffle, and whether their videos are timed to the ad break), how many videos they have added, a running count of swapped or covered ad breaks, and whether they have opened the review page from the popup (so the button is not shown again). Nothing is sent to the developer or anyone else.
 
     unlimitedStorage: the viewer can add their own video files to be shown in the small player during ad breaks. Video files are large, so they are kept in the extension's local storage on the viewer's computer, and this permission stops the browser from clearing them. They are never uploaded.
 
