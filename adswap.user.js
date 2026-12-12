@@ -497,7 +497,7 @@
           el = document.createElement('iframe');
           el.id = ID_PREFIX + 'myvideo';
           if (el.setAttribute) el.setAttribute('allow', 'autoplay');
-          el.src = baseUrl() + 'player.html' + (want === 'clips' ? '?src=clips' : '');
+          el.src = baseUrl() + 'player.html' + (want === 'clips' ? '?src=clips&why=small' : '');
           el.style.cssText = COVER_STYLE;
         } else {
           el = document.createElement('div');
@@ -660,6 +660,35 @@
     'border-radius:4px;text-align:center;white-space:pre-line;overflow:hidden;max-height:4.2em;' +
     'width:max-content;display:none';     // max-content: as wide as the words need, up to max-width
 
+  /* Twitch's own message along the top of the player ("Catch X right after this ad break; stick
+     around to support the stream! Ad (0:23)") is out of place once the stream or a cover is there,
+     so our words take its spot. Styling only: its text must stay on the page, because that
+     countdown is how an ad is recognised, and text drawn by a style rule is never read back as
+     page text. Our words go inside the countdown's own box, which dodge() measures. The two
+     labels were read off a real ad on 2026-12-12; if Twitch renames them, its message just stays. */
+  var SAYS = 'data-adswap-says', SAYS_VAR = '--adswap-says';
+  var SAYS_CSS = ' [' + SAYS + '] [data-a-target="video-ad-label"] { display: none !important; }' +
+    ' [' + SAYS + '] [data-a-target="video-ad-countdown"] { display: inline-block !important; font-size: 0 !important; }' +
+    ' [' + SAYS + '] [data-a-target="video-ad-countdown"]::after { content: var(' + SAYS_VAR + '); font-size: 14px; line-height: 1.5; }';
+  var saysRoot = null, saysWords = '';
+  function syncSays() {
+    var big = active ? active.big : cov ? cov.big : null, words = '';
+    if (active) words = 'Ad Swap: you\u2019re watching the live stream.' + (adLeft ? ' Ad break ends in ' + adLeft : '');
+    else if (cov) words = 'Ad Swap is covering this ad';
+    var root = (big && big.closest && big.closest('.video-player')) || null;
+    if (root && !(root.style && root.style.setProperty && root.setAttribute)) root = null;
+    if (saysRoot && saysRoot !== root) {
+      saysRoot.removeAttribute(SAYS);
+      saysRoot.style.removeProperty(SAYS_VAR);
+      saysRoot = null;
+    }
+    if (!root || (saysRoot === root && saysWords === words && root.hasAttribute(SAYS))) return;
+    saysRoot = root;
+    saysWords = words;
+    root.style.setProperty(SAYS_VAR, '"' + words + '"');
+    root.setAttribute(SAYS, '');
+  }
+
   // One style rule does the hiding, so a new subtitle line never flashes on the stream first.
   // It only applies while the player carries our mark, which is set for the length of a swap.
   try {
@@ -667,7 +696,7 @@
     capCss.id = ID_PREFIX + 'style';
     capCss.textContent = CAP_SEL.split(', ').map(function (sel) {
       return '[data-adswap-caps] ' + sel + CAP_NOT;
-    }).join(', ') + ' { opacity: 0 !important; }';
+    }).join(', ') + ' { opacity: 0 !important; }' + SAYS_CSS;
     (document.head || document.documentElement).appendChild(capCss);
     S.capCss = capCss;
   } catch (eCss) { S.capCss = null; }
@@ -1951,6 +1980,7 @@
         paint();
       }
     }
+    try { syncSays(); } catch (e16) {}
   }
 
   S.timer = setInterval(safeTick, TICK_MS);
@@ -1958,6 +1988,7 @@
     clearInterval(S.timer);
     leave('stopped');
     endCover('stopped');
+    try { syncSays(); } catch (e17) {}       // Twitch's own message back
     restoreChat('stopped');
     if (S.badge) S.badge.remove();
     if (S.capCss && S.capCss.remove) S.capCss.remove();

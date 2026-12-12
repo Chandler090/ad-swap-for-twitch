@@ -31,21 +31,29 @@
   var CLIPS = /[?&]src=clips(&|$)/.test(location.search);
   // Covering an ad that can't be swapped (player.html?why=noswap): say so, and when the stream is back.
   var NOSWAP = /[?&]why=noswap(&|$)/.test(location.search);
+  // In the small player during a swap (player.html?why=small): the live stream is already playing
+  // in the main player, so the words are about the ad break instead.
+  var SMALL = /[?&]why=small(&|$)/.test(location.search);
   var clipsWaiting = null;   // resolves with the clip list when the Twitch page sends it
   var label = document.getElementById('label'), clipTitle = document.getElementById('clip-title');
   var back = document.getElementById('back'), backTime = document.getElementById('back-t');
   var why = document.getElementById('why'), what = document.getElementById('what');
-  if (why) why.hidden = !NOSWAP;
+  if (why) why.hidden = !(NOSWAP || SMALL);
+  if (SMALL && why) why.textContent = 'Covering the ad';
+  if (SMALL && back) back.firstChild.data = 'Ad break ends in ';
   if (what) what.hidden = !CLIPS;         // own videos have no "CLIP" line, only the two below
 
-  // "The live stream is back in 0:42", while clips play during an ad break. Hidden when there
+  // "The live stream is back in 0:42" (in the small player: "Ad break ends in 0:42"), while clips
+  // play during an ad break. Hidden when there
   // is no ad on (the viewer covered the player with the shortcut) or the time is not known.
   function showBack() {
     if (!(CLIPS || NOSWAP) || !back || !backTime) return;
     var s = leftNow();
     if (s === null || !started) { back.hidden = true; return; }
-    s = Math.max(0, Math.ceil(s - 0.3));
-    var words = s < 1 ? 'any moment' : Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    // The small player is told the moment the swap ends, 1.5s after Twitch's countdown does (so
+    // videos can finish on it); the words follow the countdown.
+    s = Math.max(0, Math.ceil(s - (SMALL ? 1.4 : 0.3)));
+    var words = s < 1 ? (SMALL ? 'a moment' : 'any moment') : Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
     if (backTime.textContent !== words) backTime.textContent = words;
     back.hidden = false;
   }

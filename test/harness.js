@@ -950,7 +950,7 @@ body.textContent = AD45('0:40');
 const mini30 = realVideo(320, 180, 640, 360, true, 0);
 step(3);
 check('clips: in the small player during a swap', mirrors().length === 1 && !!S.cover && S.cover.id === '__adswap_myvideo' &&
-  S.cover.src === 'chrome-extension://abcdefghijklmnop/player.html?src=clips');
+  S.cover.src === 'chrome-extension://abcdefghijklmnop/player.html?src=clips&why=small');
 S.clipStore.list = []; step(2);
 body.textContent = AD45('0:39'); step(2);
 attrs45['data-adswap-mini'] = 'hide'; step(); attrs45['data-adswap-mini'] = 'clips'; step();
@@ -1323,6 +1323,40 @@ check('English Twitch with the countdown: swaps as always', mirrors().length ===
 body.textContent = ''; mini57.remove(); step(8);
 check('...and the log records the countdown it saw', last().countdownSeen === true && last().countdownAtStart === '0:30');
 delete document.documentElement;
+
+// 56. ASKED (2026-12-12): fill Twitch's ad message ("Catch Jynxzi right after this ad break; stick
+//     around to support the stream! Ad (0:23)") with our own words. Styling only: Twitch's text
+//     stays on the page, because that countdown is how an ad is recognised.
+body.textContent = ''; step(16);
+const marks56 = {}, props56 = {};
+const root56 = { querySelectorAll() { return []; }, querySelector() { return null; },
+  setAttribute(k, v) { marks56[k] = v; }, removeAttribute(k) { delete marks56[k]; }, hasAttribute(k) { return k in marks56; },
+  style: { setProperty(k, v) { props56[k] = v; }, removeProperty(k) { delete props56[k]; } } };
+main2.closest = (sel) => sel === '.video-player' ? root56 : null;
+const say56 = () => 'data-adswap-says' in marks56 ? props56['--adswap-says'] : null;
+main2.muted = false; chat.collapsed = false; step(8);
+check('ad message: untouched while no ad is on', say56() === null);
+body.textContent = AD;
+const mini56b = realVideo(320, 180, 640, 360, true, 0);
+step(3);
+check('ad message: during a swap it says this is the live stream, and when the break ends',
+  mirrors().length === 2 && say56() === '"Ad Swap: you\u2019re watching the live stream. Ad break ends in 0:30"');
+body.textContent = AD.replace('0:30', '0:29'); step(2);
+check('...and it counts down', /ends in 0:29"$/.test(say56()));
+check('...and it could never be taken for Twitch\'s countdown', !/\bAd\b[^()]{0,20}\((\d+:\d{2})\)/.test(say56()));
+body.textContent = ''; mini56b.remove(); step(8);
+check('ad message: Twitch\'s own is back after the break', mirrors().length === 0 && say56() === null);
+const attrs56 = { 'data-adswap-full': 'hide' };
+document.documentElement = { getAttribute(k) { return k in attrs56 ? attrs56[k] : null; } };
+step(120); body.textContent = AD; step(12);
+check('ad message: over an ad that is covered it says so', !!S.fullCover && say56() === '"Ad Swap is covering this ad"');
+body.textContent = ''; step(8);
+check('...and it is put back when the cover comes off', !S.fullCover && say56() === null);
+attrs56['data-adswap-full'] = 'ad';
+step(120); body.textContent = AD; step(12);
+check('ad message: an ad left alone keeps Twitch\'s own message', !S.fullCover && say56() === null);
+body.textContent = ''; step(8);
+delete main2.closest; delete document.documentElement;
 
 // 30. Nothing failed silently anywhere above, and the badge names the version.
 check('no error was swallowed during the whole run', S.err === null);
