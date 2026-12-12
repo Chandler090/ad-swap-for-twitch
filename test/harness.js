@@ -1201,6 +1201,34 @@ body.textContent = AD52('1:00'); step(12);
 check('reload: background tab -> no reload', reloads52 === 2 && !!S.fullCover);
 body.textContent = ''; step(8);
 delete document.visibilityState;
+// (e2) ASKED (2026-12-12): not in fullscreen (a reload throws the viewer out of it), and not while a
+//      chat message is half typed (a reload wipes it). An empty Twitch chat box is not really
+//      empty: it holds one invisible character, U+FEFF (measured on twitch.tv the same day).
+now += 11 * 60 * 1000; step(8);
+document.fullscreenElement = body;
+body.textContent = AD52('1:00'); step(16);
+check('reload: in fullscreen -> no reload, covered instead', reloads52 === 2 && !!S.fullCover);
+check('...and the log says why', S.log.some(e => e.type === 'no swap' && e.reloadSkipped === 'fullscreen'));
+body.textContent = ''; step(8);
+document.fullscreenElement = null;
+const chatBox52 = { textContent: 'half typed', querySelector() { return null; } };
+const qs52 = document.querySelector;
+document.querySelector = (sel) => sel.includes('chat-input') ? chatBox52 : qs52(sel);
+body.textContent = AD52('1:00'); step(16);
+check('reload: a chat message is half typed -> no reload, covered instead', reloads52 === 2 && !!S.fullCover);
+check('...and the log says why', S.log.some(e => e.type === 'no swap' && e.reloadSkipped === 'chat message being typed'));
+body.textContent = ''; step(8);
+chatBox52.textContent = String.fromCharCode(0xFEFF);
+chatBox52.querySelector = (sel) => /img/.test(sel) ? {} : null;
+body.textContent = AD52('1:00'); step(16);
+check('reload: only an emote in the chat box counts as a message too', reloads52 === 2 && !!S.fullCover);
+body.textContent = ''; step(8);
+chatBox52.querySelector = () => null;
+body.textContent = AD52('1:00'); step(12);
+check('reload: an empty chat box (one invisible character) does not stop the reload', reloads52 === 3);
+S.reloading = false; body.textContent = ''; step(8);
+document.querySelector = qs52;
+reloads52 = 2; now += 11 * 60 * 1000; step(8);
 // (f) never for the ad that plays as a channel opens (a reload would only bring another)
 global.location.pathname = '/streamer_three'; step(2);
 body.textContent = AD52('0:30'); step(12);

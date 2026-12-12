@@ -37,7 +37,7 @@ Upload file: `store/ad-swap-for-twitch-0.47.zip`
     • A keyboard shortcut, the - (minus) key, to cover the player at any moment, for anything you would rather not see, and to uncover it again. It does nothing while you are typing in chat
     • Presses Twitch's own Skip button for you, if Twitch ever offers one on an ad
     • An optional notification when an ad break ends, if you have gone to another tab
-    • For a break that comes with no small player, it reloads the page once (you can switch this off). Twitch then plays a new set of ads, this time with the small player, so they can be swapped. At most once every 10 minutes per tab, never for the ad that plays as a channel opens
+    • For a break that comes with no small player, it reloads the page once (you can switch this off). Twitch then plays a new set of ads, this time with the small player, so they can be swapped. At most once every 10 minutes per tab, never for the ad that plays as a channel opens, and never in fullscreen or while you have a chat message half typed
     • A safety net: if Twitch leaves its ad notice stuck on screen, Ad Swap lets go so you are never left looking at a cover
     • A running count of the ad breaks it has swapped and the time you didn't spend watching ads
     All of these are set by clicking the Ad Swap icon in Chrome's toolbar.

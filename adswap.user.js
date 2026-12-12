@@ -1559,7 +1559,20 @@
     if (!reloadOn() || atLoad) return false;
     try { if (document.visibilityState === 'hidden') return false; } catch (e) {}
     var r = lastReload();
-    return !(r && Date.now() - r.t < RELOAD_GAP_MS);
+    if (r && Date.now() - r.t < RELOAD_GAP_MS) return false;
+    // What a reload would cost the viewer. Decided once per ad, so the page does not reload the
+    // moment they leave fullscreen or send the message.
+    if (!reloadSkipped) reloadSkipped = document.fullscreenElement ? 'fullscreen' : chatDraft() ? 'chat message being typed' : '';
+    return !reloadSkipped;
+  }
+  var reloadSkipped = '';      // why this ad's reload was skipped, for the log
+  // Is a chat message half typed? An empty Twitch chat box still holds one invisible character
+  // (U+FEFF, measured 2026-12-12), which trim() removes. Emotes are pictures, not text.
+  function chatDraft() {
+    try {
+      var box = document.querySelector('[data-a-target="chat-input"]');
+      return !!box && (String(box.value || box.textContent || '').trim() !== '' || !!box.querySelector('img'));
+    } catch (e) { return false; }
   }
   function reloadForMini(why) {
     var note = { t: Date.now(), channel: channelName(), why: why };
@@ -1594,7 +1607,7 @@
     if (active) leave('channel changed');
     if (cov && !cov.manual) endCover('channel changed');     // a cover the viewer put on stays
     restoreChat('channel changed');
-    cand = null; miniStuckAt = 0; holdOff = false; adSeenAt = 0; missNoted = false; chatTried = false;
+    cand = null; miniStuckAt = 0; holdOff = false; adSeenAt = 0; missNoted = false; chatTried = false; reloadSkipped = '';
     adLeft = ''; adLeftChanges = 0; nudges = 0; S.note = null;
     paint();
   }
@@ -1740,7 +1753,7 @@
       if (!text) {
         // An ad break that was not being swapped (covered, or left alone) has just ended.
         if (adSeenAt && Date.now() - adSeenAt > 5000) tellBreakOver((Date.now() - adSeenAt) / 1000);
-        adSeenAt = 0; missNoted = false; chatTried = false; restoreChat('ad over');
+        adSeenAt = 0; missNoted = false; chatTried = false; reloadSkipped = ''; restoreChat('ad over');
         adLeft = ''; adLeftChanges = 0; miniStuckAt = 0;
         if (holdOff) { holdOff = false; paint(); }
         nudges = 0;
@@ -1835,7 +1848,7 @@
         record({ t: new Date().toISOString(), type: 'no swap', why: why, openedChat: chatTried,
           chatCollapsed: chatCollapsed(), players: vs.map(describe),
           secondsSincePageOpened: Math.round((adSeenAt - navAt) / 1000), streamPlayedFirst: streamSeen,
-          tab: tabState(), triedToStartSmallPlayer: nudges });
+          tab: tabState(), triedToStartSmallPlayer: nudges, reloadSkipped: reloadSkipped });
         log('ad showing but no swap:', why);
         S.note = why;                         // shown on the badge so the reason can be read off the screen
         paint();
