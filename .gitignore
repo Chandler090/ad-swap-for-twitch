@@ -6,3 +6,4 @@ test/.out*.txt
 
 __pycache__/
 *.pyc
+store/paste-*.txt

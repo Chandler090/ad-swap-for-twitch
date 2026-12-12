@@ -1,7 +1,7 @@
 # Ad Swap for Twitch: Chrome Web Store listing
 
 Everything below is ready to paste into the Chrome Web Store Developer Dashboard.
-Upload file: `store/ad-swap-for-twitch-0.47.zip`
+Upload file: `store/ad-swap-for-twitch-0.48.zip`
 
 ---
 
@@ -35,6 +35,7 @@ Upload file: `store/ad-swap-for-twitch-0.47.zip`
     • Your choice of what the small player shows: the advert, nothing at all (a plain card with the time left), your own videos, or the streamer's own most-watched clips
     • Your choice of sound: the live stream (the default), or the small player instead
     • A keyboard shortcut, the - (minus) key, to cover the player at any moment, for anything you would rather not see, and to uncover it again. It does nothing while you are typing in chat
+    • Says what is going on: the message Twitch prints over the player during an ad is replaced with one that tells you whether you are watching the live stream or a cover, and how long the ad break has left
     • Presses Twitch's own Skip button for you, if Twitch ever offers one on an ad
     • An optional notification when an ad break ends, if you have gone to another tab
     • For a break that comes with no small player, it reloads the page once (you can switch this off). Twitch then plays a new set of ads, this time with the small player, so they can be swapped. At most once every 10 minutes per tab, never for the ad that plays as a channel opens, and never in fullscreen or while you have a chat message half typed
@@ -76,7 +77,7 @@ Upload file: `store/ad-swap-for-twitch-0.47.zip`
     Ad Swap is free and always will be. If it saves you from a few ad breaks and you feel like saying thanks, click the Ad Swap icon in Chrome's toolbar: there is an optional "Buy me a coffee" box with Cash App and Venmo links.
 
     PRIVACY
-    Ad Swap runs only on www.twitch.tv. It collects nothing and has no account or sign-in. The only requests it makes are to Twitch itself, for the clips of the channel you are watching. It keeps your settings, a count of swapped ad breaks, any videos you add, which of the streamer's clips you have already been shown (so they are not repeated), when it last reloaded a tab, and a short troubleshooting log in your own browser. None of it leaves your computer unless you copy the log yourself (right-click the banner).
+    Ad Swap runs only on www.twitch.tv. It collects nothing and has no account or sign-in. The only requests it makes are to Twitch itself, for the clips of the channel you are watching. It keeps your settings, a count of swapped ad breaks, any videos you add, which of the streamer's clips you have already been shown (so they are not repeated), when it last reloaded a tab, whether you have opened the review page from the popup, and a short troubleshooting log in your own browser. None of it leaves your computer unless you copy the log yourself (right-click the banner).
 
     OPEN SOURCE
     The full source code is public on GitHub, so you can check exactly what Ad Swap does: https://github.com/Chandler090/ad-swap-for-twitch

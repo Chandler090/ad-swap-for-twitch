@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ad Swap for Twitch
 // @namespace    local
-// @version      0.47
+// @version      0.48
 // @description  During a Twitch picture-by-picture ad break, swap the two players: live stream in the main spot with sound, ad in the mini spot, then put everything back when the break ends.
 // @match        https://www.twitch.tv/*
 // @grant        none
@@ -25,7 +25,7 @@
   S.err = null;
   S.note = null;
 
-  var VERSION = '0.47';
+  var VERSION = '0.48';
   var STORE = 'adswap.log';
   // The history survives a page refresh, so a break can be reported after the fact.
   if (!S.log.length) {
