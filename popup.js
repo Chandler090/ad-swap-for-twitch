@@ -10,10 +10,11 @@ var TIPS = {
 
 var STORE_REVIEWS = 'https://chromewebstore.google.com/detail/ad-swap-for-twitch/njppnbahckpbmipbfajnfmcjhfdpbpmn/reviews';
 
-// Where "Send feedback" goes. {stars} and {version} are filled in. A new GitHub issue for now
-// (public, and needs a GitHub account); swap in the Google Form's link once it exists.
-var FEEDBACK = 'https://github.com/Chandler090/ad-swap-for-twitch/issues/new?title=' +
-  'Feedback%20({stars}%2C%20{version})&body=What%20went%20wrong%3F%0A%0A';
+// Where "Send feedback" goes: the developer's Google Form. Its "Which version?" box arrives filled
+// in with {version} and {stars}, where the viewer can see and change it. Nothing is sent unless
+// they press Submit on the form.
+var FEEDBACK = 'https://docs.google.com/forms/d/e/1FAIpQLSd6KUu5rYLXnutectxEhKHKyMFbHkkqBZ-6Vzv-ZhU6Zkpx2g/viewform' +
+  '?usp=pp_url&entry.122360523={version}%20({stars})';
 
 (function () {
   'use strict';
@@ -98,7 +99,7 @@ var FEEDBACK = 'https://github.com/Chandler090/ad-swap-for-twitch/issues/new?tit
       });
       low.hidden = n >= 4;
       if (n >= 4) return rated(function () { openTab(STORE_REVIEWS); });
-      tell.href = FEEDBACK.replace('{stars}', n + (n === 1 ? ' star' : ' stars')).replace('{version}', ver.textContent);
+      tell.href = FEEDBACK.replace('{stars}', n + (n === 1 ? '%20star' : '%20stars')).replace('{version}', ver.textContent);
     });
   });
   [tell, inStore].forEach(function (a) {

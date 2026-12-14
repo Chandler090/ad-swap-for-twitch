@@ -77,11 +77,12 @@ Upload file: `store/ad-swap-for-twitch-0.48.zip`
     Ad Swap is free and always will be. If it saves you from a few ad breaks and you feel like saying thanks, click the Ad Swap icon in Chrome's toolbar: there is an optional "Buy me a coffee" box with Cash App and Venmo links.
 
     PRIVACY
-    Ad Swap runs only on www.twitch.tv. It collects nothing and has no account or sign-in. The only requests it makes are to Twitch itself, for the clips of the channel you are watching. It keeps your settings, a count of swapped ad breaks, any videos you add, which of the streamer's clips you have already been shown (so they are not repeated), when it last reloaded a tab, whether you have opened the review or feedback page from the popup, and a short troubleshooting log in your own browser. None of it leaves your computer unless you copy the log yourself (right-click the banner).
+    Ad Swap runs only on www.twitch.tv. It collects nothing and has no account or sign-in. The only requests it makes are to Twitch itself, for the clips of the channel you are watching. It keeps your settings, a count of swapped ad breaks, any videos you add, which of the streamer's clips you have already been shown (so they are not repeated), when it last reloaded a tab, whether you have opened the review or feedback page from the popup, and a short troubleshooting log in your own browser. None of it leaves your computer unless you copy the log yourself (right-click the banner). If you choose to send feedback, it goes through a Google Form that you fill in and submit yourself.
 
     OPEN SOURCE
     The full source code is public on GitHub, so you can check exactly what Ad Swap does: https://github.com/Chandler090/ad-swap-for-twitch
-    Found a problem or have an idea? Open an issue there: https://github.com/Chandler090/ad-swap-for-twitch/issues
+    Found a problem or have an idea? Tell me here, no account needed: https://docs.google.com/forms/d/e/1FAIpQLSd6KUu5rYLXnutectxEhKHKyMFbHkkqBZ-6Vzv-ZhU6Zkpx2g/viewform
+    Or open an issue on GitHub: https://github.com/Chandler090/ad-swap-for-twitch/issues
 
     Ad Swap is an independent project. It is not affiliated with, endorsed by, or sponsored by Twitch.
 
@@ -89,8 +90,7 @@ Upload file: `store/ad-swap-for-twitch-0.48.zip`
 
     Official URL:  leave empty (it needs a website you have proven you own)
     Homepage URL:  https://github.com/Chandler090/ad-swap-for-twitch
-    Support URL:   https://github.com/Chandler090/ad-swap-for-twitch/issues
-                   (swap this for the feedback form once it exists)
+    Support URL:   https://docs.google.com/forms/d/e/1FAIpQLSd6KUu5rYLXnutectxEhKHKyMFbHkkqBZ-6Vzv-ZhU6Zkpx2g/viewform
 
 **Category**
 
