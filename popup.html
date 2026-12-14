@@ -129,13 +129,29 @@
   .tally .sub { margin-top: 3px; color: var(--live); font-size: 12.5px; line-height: 1.35; font-variant-numeric: tabular-nums; }
   .tally.none .sub { color: var(--soft); }
 
-  .review { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 11px; padding: 9px 12px;
-    border-radius: 9px; background: var(--live); color: var(--live-ink); font: 600 13px/1.2 var(--display); text-decoration: none;
-    transition: transform 160ms var(--ease), filter 160ms var(--ease); }
-  .review:hover { filter: brightness(1.08); }
+  /* The same tile as the tip buttons, with gold stars. Gold is used nowhere else. */
+  .review { --gold: #ffc24a; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 12px; padding: 11px 13px 12px; border-radius: 12px; color: var(--text); text-decoration: none;
+    background: radial-gradient(120% 180% at 100% 50%, rgba(255, 194, 74, 0.07), rgba(255, 194, 74, 0) 60%), var(--tile);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 0 0 1px var(--hair);
+    transition: transform 220ms var(--ease), box-shadow 220ms var(--ease); }
+  .review .ask { display: grid; gap: 5px; }
+  .review small { font: 500 11px/1 var(--body); color: var(--soft); }
+  .review b { font: 600 14.5px/1.1 var(--display); letter-spacing: -0.005em; white-space: nowrap; }
+  .review svg { flex: none; width: 104px; height: 20px; overflow: visible; color: var(--gold);
+    fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+  .review path { transform-box: fill-box; transform-origin: center; }
   .review:active { transform: scale(0.98); }
-  .review:focus-visible { outline: 2px solid var(--live); outline-offset: 2px; }
-  .review svg { width: 75px; height: 15px; fill: currentColor; }
+  .review:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .review:hover { transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(255, 194, 74, 0.42), 0 10px 22px -14px rgba(255, 194, 74, 0.7); }
+  .review:hover path { animation: star 420ms var(--spring) both; }
+  .review:hover path:nth-child(2) { animation-delay: 45ms; }
+  .review:hover path:nth-child(3) { animation-delay: 90ms; }
+  .review:hover path:nth-child(4) { animation-delay: 135ms; }
+  .review:hover path:nth-child(5) { animation-delay: 180ms; }
+  .review:hover:active { transform: scale(0.98); }
+  @keyframes star { 40% { transform: scale(1.22) rotate(-8deg); } }
 
   /* ---------- words ---------- */
   p { margin: 6px 0 0; color: var(--soft); text-wrap: pretty; }
@@ -219,7 +235,7 @@
 
   [hidden] { display: none !important; }
   @media (prefers-reduced-motion: reduce) {
-    .rise, .live, .ad, .live .tag i { animation: none; }
+    .rise, .live, .ad, .live .tag i, .review:hover path { animation: none; }
     .tips a, .tips a svg, .tips a small, .seg button, .review { transition: none; }
   }
   .note { margin: 6px 2px 0; color: #9aa3a8; font-size: 11.5px; line-height: 1.35; }
@@ -249,14 +265,14 @@
     <a class="review" id="review" target="_blank" rel="noopener noreferrer" hidden
       href="https://chromewebstore.google.com/detail/ad-swap-for-twitch/njppnbahckpbmipbfajnfmcjhfdpbpmn/reviews"
       title="Opens Ad Swap's review page in the Chrome Web Store.">
-      <svg viewBox="0 0 120 24" aria-hidden="true">
-        <path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/>
-        <path transform="translate(24)" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/>
-        <path transform="translate(48)" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/>
-        <path transform="translate(72)" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/>
-        <path transform="translate(96)" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/>
-      </svg>
-      Review Ad Swap</a>
+      <span class="ask"><small>Enjoying it so far?</small><b>Review Ad Swap</b></span>
+      <svg viewBox="0 0 104 20" aria-hidden="true">
+        <path d="M10.0 3.0L12.1 7.8L17.2 8.3L13.3 11.7L14.5 16.7L10.0 14.1L5.5 16.7L6.7 11.7L2.8 8.3L7.9 7.8z"/>
+        <path d="M31.0 3.0L33.1 7.8L38.2 8.3L34.3 11.7L35.5 16.7L31.0 14.1L26.5 16.7L27.7 11.7L23.8 8.3L28.9 7.8z"/>
+        <path d="M52.0 3.0L54.1 7.8L59.2 8.3L55.3 11.7L56.5 16.7L52.0 14.1L47.5 16.7L48.7 11.7L44.8 8.3L49.9 7.8z"/>
+        <path d="M73.0 3.0L75.1 7.8L80.2 8.3L76.3 11.7L77.5 16.7L73.0 14.1L68.5 16.7L69.7 11.7L65.8 8.3L70.9 7.8z"/>
+        <path d="M94.0 3.0L96.1 7.8L101.2 8.3L97.3 11.7L98.5 16.7L94.0 14.1L89.5 16.7L90.7 11.7L86.8 8.3L91.9 7.8z"/>
+      </svg></a>
   </div>
 
   <p class="cant rise"><strong>Some ads can't be swapped:</strong> one that plays as a channel opens, or a break with no small player. They can be covered instead, and the status banner in Twitch's top bar will tell you when.</p>
