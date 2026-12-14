@@ -77,7 +77,7 @@ Upload file: `store/ad-swap-for-twitch-0.48.zip`
     Ad Swap is free and always will be. If it saves you from a few ad breaks and you feel like saying thanks, click the Ad Swap icon in Chrome's toolbar: there is an optional "Buy me a coffee" box with Cash App and Venmo links.
 
     PRIVACY
-    Ad Swap runs only on www.twitch.tv. It collects nothing and has no account or sign-in. The only requests it makes are to Twitch itself, for the clips of the channel you are watching. It keeps your settings, a count of swapped ad breaks, any videos you add, which of the streamer's clips you have already been shown (so they are not repeated), when it last reloaded a tab, whether you have opened the review page from the popup, and a short troubleshooting log in your own browser. None of it leaves your computer unless you copy the log yourself (right-click the banner).
+    Ad Swap runs only on www.twitch.tv. It collects nothing and has no account or sign-in. The only requests it makes are to Twitch itself, for the clips of the channel you are watching. It keeps your settings, a count of swapped ad breaks, any videos you add, which of the streamer's clips you have already been shown (so they are not repeated), when it last reloaded a tab, whether you have opened the review or feedback page from the popup, and a short troubleshooting log in your own browser. None of it leaves your computer unless you copy the log yourself (right-click the banner).
 
     OPEN SOURCE
     The full source code is public on GitHub, so you can check exactly what Ad Swap does: https://github.com/Chandler090/ad-swap-for-twitch
@@ -130,7 +130,7 @@ new pictures: `python store/make_screenshots.py <first> <second>`. The old v0.22
 
     Host access to https://www.twitch.tv/* : the extension is a single content script that runs only on Twitch pages. It needs to run there to detect an ad break (it looks for Twitch's ad countdown and a second video player on the page), display the live stream over the main player, and restore the page when the break ends.
 
-    storage: saves the viewer's settings (stream size, what the small player shows, what covers ads that cannot be swapped, which sound is heard, shuffle, and whether their videos are timed to the ad break), how many videos they have added, a running count of swapped or covered ad breaks, and whether they have opened the review page from the popup (so the button is not shown again). Nothing is sent to the developer or anyone else.
+    storage: saves the viewer's settings (stream size, what the small player shows, what covers ads that cannot be swapped, which sound is heard, shuffle, and whether their videos are timed to the ad break), how many videos they have added, a running count of swapped or covered ad breaks, and whether they have opened the review or feedback page from the popup (so the question is not shown again). Nothing is sent to the developer or anyone else.
 
     unlimitedStorage: the viewer can add their own video files to be shown in the small player during ad breaks. Video files are large, so they are kept in the extension's local storage on the viewer's computer, and this permission stops the browser from clearing them. They are never uploaded.
 

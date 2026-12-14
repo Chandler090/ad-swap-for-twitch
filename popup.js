@@ -8,6 +8,13 @@ var TIPS = {
   venmo: 'Chandler090'      // Venmo username, with or without the @
 };
 
+var STORE_REVIEWS = 'https://chromewebstore.google.com/detail/ad-swap-for-twitch/njppnbahckpbmipbfajnfmcjhfdpbpmn/reviews';
+
+// Where "Send feedback" goes. {stars} and {version} are filled in. A new GitHub issue for now
+// (public, and needs a GitHub account); swap in the Google Form's link once it exists.
+var FEEDBACK = 'https://github.com/Chandler090/ad-swap-for-twitch/issues/new?title=' +
+  'Feedback%20({stars}%2C%20{version})&body=What%20went%20wrong%3F%0A%0A';
+
 (function () {
   'use strict';
 
@@ -68,12 +75,35 @@ var TIPS = {
   }
   showTally(0, 0);
 
-  // Once Ad Swap has spared the viewer this much advertising, ask for a review. Opening the
-  // review page is enough: the button does not come back after that.
+  // Once Ad Swap has spared the viewer this much advertising, ask for a rating. 4 or 5 stars opens
+  // the store's review page. Fewer asks what went wrong first; the store is still offered there,
+  // because the Chrome Web Store bans steering its ratings, so nobody is kept away from it.
+  // Opening either page is enough: the question does not come back after that.
   var REVIEW_AFTER = 60 * 60;      // seconds: one hour, about 32 ad breaks
-  var review = document.getElementById('review');
+  var review = document.getElementById('review'), low = document.getElementById('review-low');
+  var tell = document.getElementById('review-tell'), inStore = document.getElementById('review-store');
+  var stars = Array.prototype.slice.call(document.querySelectorAll('#stars button'));
   function showReview(seconds, opened) { review.hidden = !(seconds >= REVIEW_AFTER) || opened === true; }
-  review.addEventListener('click', function () { if (store) store.set({ reviewOpened: true }); });
+  function rated(then) { if (store) store.set({ reviewOpened: true }, then); else then(); }
+  function openTab(url) {
+    try { chrome.tabs.create({ url: url }); } catch (e) { window.open(url, '_blank', 'noopener'); }
+  }
+  inStore.href = STORE_REVIEWS;
+  stars.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var n = +b.getAttribute('data-stars');
+      stars.forEach(function (o) {
+        o.classList.toggle('on', +o.getAttribute('data-stars') <= n);
+        o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+      });
+      low.hidden = n >= 4;
+      if (n >= 4) return rated(function () { openTab(STORE_REVIEWS); });
+      tell.href = FEEDBACK.replace('{stars}', n + (n === 1 ? ' star' : ' stars')).replace('{version}', ver.textContent);
+    });
+  });
+  [tell, inStore].forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); rated(function () { openTab(a.href); }); });
+  });
 
   /* ---------------- the settings ---------------- */
 

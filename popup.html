@@ -129,29 +129,34 @@
   .tally .sub { margin-top: 3px; color: var(--live); font-size: 12.5px; line-height: 1.35; font-variant-numeric: tabular-nums; }
   .tally.none .sub { color: var(--soft); }
 
-  /* The same tile as the tip buttons, with gold stars. Gold is used nowhere else. */
-  .review { --gold: #ffc24a; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    margin-top: 12px; padding: 11px 13px 12px; border-radius: 12px; color: var(--text); text-decoration: none;
-    background: radial-gradient(120% 180% at 100% 50%, rgba(255, 194, 74, 0.07), rgba(255, 194, 74, 0) 60%), var(--tile);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 0 0 1px var(--hair);
-    transition: transform 220ms var(--ease), box-shadow 220ms var(--ease); }
+  /* The same tile as the tip buttons, with gold stars to pick from. Gold is used nowhere else. */
+  .review { --gold: #ffc24a; margin-top: 12px; padding: 10px 9px 10px 13px; border-radius: 12px;
+    background: radial-gradient(120% 180% at 100% 0%, rgba(255, 194, 74, 0.07), rgba(255, 194, 74, 0) 60%), var(--tile);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 0 0 1px var(--hair); transition: box-shadow 220ms var(--ease); }
+  .review:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(255, 194, 74, 0.3); }
+  .review .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .review .ask { display: grid; gap: 5px; }
   .review small { font: 500 11px/1 var(--body); color: var(--soft); }
   .review b { font: 600 14.5px/1.1 var(--display); letter-spacing: -0.005em; white-space: nowrap; }
-  .review svg { flex: none; width: 104px; height: 20px; overflow: visible; color: var(--gold);
-    fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
-  .review path { transform-box: fill-box; transform-origin: center; }
-  .review:active { transform: scale(0.98); }
-  .review:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-  .review:hover { transform: translateY(-1px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(255, 194, 74, 0.42), 0 10px 22px -14px rgba(255, 194, 74, 0.7); }
-  .review:hover path { animation: star 420ms var(--spring) both; }
-  .review:hover path:nth-child(2) { animation-delay: 45ms; }
-  .review:hover path:nth-child(3) { animation-delay: 90ms; }
-  .review:hover path:nth-child(4) { animation-delay: 135ms; }
-  .review:hover path:nth-child(5) { animation-delay: 180ms; }
-  .review:hover:active { transform: scale(0.98); }
-  @keyframes star { 40% { transform: scale(1.22) rotate(-8deg); } }
+  .stars { display: flex; }
+  .stars button { width: 27px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 7px; color: var(--gold); }
+  .stars svg { display: block; width: 20px; height: 20px; margin: auto; overflow: visible; fill: rgba(255, 194, 74, 0.1);
+    stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; transition: fill 120ms var(--ease), transform 220ms var(--spring); }
+  /* every star up to the one pointed at, or up to the one picked */
+  .stars button:hover svg, .stars button:has(~ button:hover) svg,
+  .stars:not(:hover) button.on svg { fill: currentColor; }
+  .stars button:hover svg { transform: scale(1.18); }
+  .stars button:active svg { transform: scale(0.92); }
+  .stars button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  .review .low { margin: 9px 4px 2px 0; padding-top: 10px; border-top: 1px solid var(--hair); }
+  .review .low p { margin: 0; font-size: 12.5px; line-height: 1.4; }
+  .review .go { display: flex; align-items: center; gap: 14px; margin-top: 9px; }
+  .review .go a { font: 600 12.5px/1 var(--display); text-decoration: none; border-radius: 8px; color: var(--soft); }
+  .review .go a:hover { color: var(--text); }
+  .review .go a:first-child { padding: 9px 13px; background: var(--gold); color: #2a1c00; transition: transform 160ms var(--ease), filter 160ms var(--ease); }
+  .review .go a:first-child:hover { filter: brightness(1.07); }
+  .review .go a:first-child:active { transform: scale(0.97); }
+  .review .go a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
   /* ---------- words ---------- */
   p { margin: 6px 0 0; color: var(--soft); text-wrap: pretty; }
@@ -235,8 +240,8 @@
 
   [hidden] { display: none !important; }
   @media (prefers-reduced-motion: reduce) {
-    .rise, .live, .ad, .live .tag i, .review:hover path { animation: none; }
-    .tips a, .tips a svg, .tips a small, .seg button, .review { transition: none; }
+    .rise, .live, .ad, .live .tag i { animation: none; }
+    .tips a, .tips a svg, .tips a small, .seg button, .review, .stars svg, .review .go a { transition: none; }
   }
   .note { margin: 6px 2px 0; color: #9aa3a8; font-size: 11.5px; line-height: 1.35; }
 </style>
@@ -262,17 +267,25 @@
   <div class="tally rise" aria-live="polite">
     <div class="big" id="tally-n">No ad breaks swapped yet</div>
     <div class="sub" id="tally-t">The count starts with your first one.</div>
-    <a class="review" id="review" target="_blank" rel="noopener noreferrer" hidden
-      href="https://chromewebstore.google.com/detail/ad-swap-for-twitch/njppnbahckpbmipbfajnfmcjhfdpbpmn/reviews"
-      title="Opens Ad Swap's review page in the Chrome Web Store.">
-      <span class="ask"><small>Enjoying it so far?</small><b>Review Ad Swap</b></span>
-      <svg viewBox="0 0 104 20" aria-hidden="true">
-        <path d="M10.0 3.0L12.1 7.8L17.2 8.3L13.3 11.7L14.5 16.7L10.0 14.1L5.5 16.7L6.7 11.7L2.8 8.3L7.9 7.8z"/>
-        <path d="M31.0 3.0L33.1 7.8L38.2 8.3L34.3 11.7L35.5 16.7L31.0 14.1L26.5 16.7L27.7 11.7L23.8 8.3L28.9 7.8z"/>
-        <path d="M52.0 3.0L54.1 7.8L59.2 8.3L55.3 11.7L56.5 16.7L52.0 14.1L47.5 16.7L48.7 11.7L44.8 8.3L49.9 7.8z"/>
-        <path d="M73.0 3.0L75.1 7.8L80.2 8.3L76.3 11.7L77.5 16.7L73.0 14.1L68.5 16.7L69.7 11.7L65.8 8.3L70.9 7.8z"/>
-        <path d="M94.0 3.0L96.1 7.8L101.2 8.3L97.3 11.7L98.5 16.7L94.0 14.1L89.5 16.7L90.7 11.7L86.8 8.3L91.9 7.8z"/>
-      </svg></a>
+    <div class="review" id="review" hidden>
+      <div class="top">
+        <span class="ask"><small>Enjoying it so far?</small><b>Rate Ad Swap</b></span>
+        <div class="stars" id="stars" role="group" aria-label="Your rating">
+          <button type="button" data-stars="1" aria-label="1 star"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10.0 3.0L12.1 7.8L17.2 8.3L13.3 11.7L14.5 16.7L10.0 14.1L5.5 16.7L6.7 11.7L2.8 8.3L7.9 7.8z"/></svg></button>
+          <button type="button" data-stars="2" aria-label="2 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10.0 3.0L12.1 7.8L17.2 8.3L13.3 11.7L14.5 16.7L10.0 14.1L5.5 16.7L6.7 11.7L2.8 8.3L7.9 7.8z"/></svg></button>
+          <button type="button" data-stars="3" aria-label="3 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10.0 3.0L12.1 7.8L17.2 8.3L13.3 11.7L14.5 16.7L10.0 14.1L5.5 16.7L6.7 11.7L2.8 8.3L7.9 7.8z"/></svg></button>
+          <button type="button" data-stars="4" aria-label="4 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10.0 3.0L12.1 7.8L17.2 8.3L13.3 11.7L14.5 16.7L10.0 14.1L5.5 16.7L6.7 11.7L2.8 8.3L7.9 7.8z"/></svg></button>
+          <button type="button" data-stars="5" aria-label="5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10.0 3.0L12.1 7.8L17.2 8.3L13.3 11.7L14.5 16.7L10.0 14.1L5.5 16.7L6.7 11.7L2.8 8.3L7.9 7.8z"/></svg></button>
+        </div>
+      </div>
+      <div class="low" id="review-low" hidden>
+        <p>Sorry it isn't better. Tell me what went wrong and I'll try to fix it.</p>
+        <div class="go">
+          <a id="review-tell" target="_blank" rel="noopener noreferrer">Send feedback</a>
+          <a id="review-store" target="_blank" rel="noopener noreferrer">Review in the store</a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <p class="cant rise"><strong>Some ads can't be swapped:</strong> one that plays as a channel opens, or a break with no small player. They can be covered instead, and the status banner in Twitch's top bar will tell you when.</p>
