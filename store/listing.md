@@ -1,7 +1,7 @@
 # Ad Swap for Twitch: Chrome Web Store listing
 
 Everything below is ready to paste into the Chrome Web Store Developer Dashboard.
-Upload file: `store/ad-swap-for-twitch-0.48.zip`
+Upload file: `store/ad-swap-for-twitch-0.49.zip`
 
 ---
 
