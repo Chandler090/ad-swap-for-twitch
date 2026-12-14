@@ -129,13 +129,13 @@
   .tally .sub { margin-top: 3px; color: var(--live); font-size: 12.5px; line-height: 1.35; font-variant-numeric: tabular-nums; }
   .tally.none .sub { color: var(--soft); }
 
-  .review { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 11px; padding: 9px 12px;
+  .review { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 11px; padding: 9px 12px;
     border-radius: 9px; background: var(--live); color: var(--live-ink); font: 600 13px/1.2 var(--display); text-decoration: none;
     transition: transform 160ms var(--ease), filter 160ms var(--ease); }
   .review:hover { filter: brightness(1.08); }
   .review:active { transform: scale(0.98); }
   .review:focus-visible { outline: 2px solid var(--live); outline-offset: 2px; }
-  .review svg { width: 14px; height: 14px; fill: currentColor; }
+  .review svg { width: 75px; height: 15px; fill: currentColor; }
 
   /* ---------- words ---------- */
   p { margin: 6px 0 0; color: var(--soft); text-wrap: pretty; }
@@ -249,7 +249,13 @@
     <a class="review" id="review" target="_blank" rel="noopener noreferrer" hidden
       href="https://chromewebstore.google.com/detail/ad-swap-for-twitch/njppnbahckpbmipbfajnfmcjhfdpbpmn/reviews"
       title="Opens Ad Swap's review page in the Chrome Web Store.">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/></svg>
+      <svg viewBox="0 0 120 24" aria-hidden="true">
+        <path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/>
+        <path transform="translate(24)" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/>
+        <path transform="translate(48)" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/>
+        <path transform="translate(72)" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/>
+        <path transform="translate(96)" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/>
+      </svg>
       Review Ad Swap</a>
   </div>
 
